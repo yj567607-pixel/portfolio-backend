@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: portfolio-backend
+    env: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: MONGODB_URI
+        sync: false
+      - key: FRONTEND_URLS
+        sync: false
+      - key: ADMIN_API_KEY
+        sync: false
+      - key: MAIL_USERNAME
+        sync: false
+      - key: MAIL_PASSWORD
+        sync: false
+      - key: NOTIFICATION_EMAIL
+        sync: false
+    healthCheckPath: /api/health
+
+  - type: static
+    name: portfolio-frontend
+    buildCommand: cd frontend && npm install && npm run build
+    staticPublishPath: frontend/dist
+    envVars:
+      - key: VITE_API_BASE_URL
+        value: https://portfolio-backend.onrender.com
